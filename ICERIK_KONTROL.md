@@ -28,21 +28,67 @@ Asıl kaynak olan Kul İhvânî derlemesi (`kaynak/derleme.txt`, yaklaşık 200 
 - Alınmayan kayıtlar: 77 ve 78 (yalnızca hadis, salavat metni yok), 163–165 (kısa kalıp ifadeler), 187 (Risale-i Nur’dan Türkçe metin), 188 (derleyicinin kendi Türkçe duası), 158 (diğer kayıtların birleşimi).
 - Derlemede kesme işaretleri ve tırnaklar “?” olarak bozulmuştu; harf arasındakiler kesme işaretine çevrildi.
 
-## Hâlâ eksik olanlar
+## Mânâsı olmayanların çevirisi (Aralık 2026)
 
-Derlemede Türkçe mânâsı verilmemiş 37 salavat var; uygulamada bunlar uyarıyla gösterilir. Mânâları eklenmedi. Eklenen Arapça metinler (8 salavat) ve kendi çevirilerim kalan salavatlarda “Sonradan tamamlandı” notuyla işaretlidir.
+Derlemede Türkçe mânâsı verilmemiş 37 salavat, Latin okunuşlarından Türkçeye çevrildi (`tools/ceviri_derleme.py`). Artık mânâsı olmayan salavat yok. 7 salavatta tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır ve uygulamada ayrıca belirtilir: Sâdeddin Hamevî (3), Şeyh Sa‘d, On İki Bin Salavat Değerinde Salavat, Tal‘at-i Zâtiyye, Yâkûtiyye, Künhiyye, Rufâiyye.
 
 **Yayından önce bir hocanın eklenen Arapça metinlere ve yeniden çevrilmiş mânâlara bakması önerilir.**
 
-- Abdüsselâm bin Meşiş Hazretleri Salavatı: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- İmâm-ı Alî Hazretleri Salavatı: Arapça metin sonradan eklendi; okunuş ve mânâ derlemede de yer alır.
-- Bütün Peygamberlere Salavat: Kaynakta bu okunuşun yanında Hz. Ali’nin salavatının mânâsı yer alıyordu; o salavat ayrı olarak eklendi.
-- Rüyada Hz. Peygamber'i Gördüren Salavat: Arapça metin sonradan eklendi; okunuş ve mânâ derlemeyle uyumludur.
-- Evvelîn ve Âhirîn Salavatı: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- Salât-ı Nûri'l-Kıyâmet: Arapça metin sonradan eklendi; okunuş derlemeyle doğrulandı.
-- Muhammed Şemseddin el-Hanefî Salavatı (2): Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- Seyyid Ahmed el-Bedevî Hazretleri Salavatı (1): Arapça metin sonradan eklendi; okunuş derlemeyle doğrulandı.
-- Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı: Okunuşta her kıta kaynakta iki kez yazılmıştır; mânâ her kıtayı bir kez verir.
-- Salavat-ı Şerife: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- Salavat-ı Şerife: Mânâ isimlerin topluca çevirisidir; okunuştaki birkaç kelime kaynakta bozuk yazıldığı için çevrilmemiştir.
+## Sonradan tamamlanan salavatların listesi
+
+- 1. Abdüsselâm bin Meşiş Hazretleri Salavatı: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
+- 8. İmâm-ı Alî Hazretleri Salavatı: Arapça metin sonradan eklendi; okunuş ve mânâ derlemede de yer alır.
+- 9. Bütün Peygamberlere Salavat: Kaynakta bu okunuşun yanında Hz. Ali’nin salavatının mânâsı yer alıyordu; o salavat ayrı olarak eklendi.
+- 10. Rüyada Hz. Peygamber'i Gördüren Salavat: Arapça metin sonradan eklendi; okunuş ve mânâ derlemeyle uyumludur.
+- 11. Evvelîn ve Âhirîn Salavatı: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
+- 13. Salât-ı Nûri'l-Kıyâmet: Arapça metin sonradan eklendi; okunuş derlemeyle doğrulandı.
+- 16. Muhammed Şemseddin el-Hanefî Salavatı (2): Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
+- 18. Seyyid Ahmed el-Bedevî Hazretleri Salavatı (1): Arapça metin sonradan eklendi; okunuş derlemeyle doğrulandı.
+- 27. Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
+- 27. Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı: Okunuşta her kıta kaynakta iki kez yazılmıştır; mânâ her kıtayı bir kez verir.
+- 38. Salavat-ı Şerife: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
+- 38. Salavat-ı Şerife: Mânâ isimlerin topluca çevirisidir; okunuştaki birkaç kelime kaynakta bozuk yazıldığı için çevrilmemiştir.
+- 54. Hattâ Lâ Yebkâ Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 61. Şiblî Hazretleri Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 63. Salavât-ı Semâniye: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 64. Sâdeddin Hamevî Salavatı (1): Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 65. Sâdeddin Hamevî Salavatı (2): Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 66. Sâdeddin Hamevî Salavatı (3): Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 66. Sâdeddin Hamevî Salavatı (3): Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 67. Sâdeddin Dımeşkî Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 68. Şeyh Sa‘d Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 68. Şeyh Sa‘d Salavatı: Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 69. Zerreler Adedince Salavat: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 70. Zeyneddin Güla Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 71. Kelâmın Başında, Ortasında ve Sonunda Salavat: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 72. Salavât-ı Hızır: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 73. Hatim Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 79. Evvelîn ve Âhirîn Salavatı (kısa): Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 87. Rızâ ve Edâ Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 88. Emîr Buhârî Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 89. Hz. Ebû Bekir’in Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 90. On İki Bin Salavat Değerinde Salavat: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 90. On İki Bin Salavat Değerinde Salavat: Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 91. Hz. Ali’nin Okuduğu Salavat: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 94. Salât-ı Münciye (geniş): Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 95. Her Vakitte Salavat: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 96. Tal‘at-i Zâtiyye Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 96. Tal‘at-i Zâtiyye Salavatı: Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 97. Mâdâmeti’s-Salavât Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 99. Ezan Duası: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 101. Hasan-ı Basrî Hazretleri Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 102. Salavât-ı Vasl: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 110. Salât-ı Ümmiye: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 111. Salât-ı Câmia: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 113. Salavât-ı A‘zam: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 115. Salavât-ı Yâkûtiyye — İmam Şâzelî: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 115. Salavât-ı Yâkûtiyye — İmam Şâzelî: Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 116. Salavât-ı Mechûle: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 117. Salavât-ı Künhiyye: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 117. Salavât-ı Künhiyye: Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 123. Kemâliye Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 124. Lütf-u Hafî Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 126. A‘le’l-Kadr Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 127. Salavât-ı Rufâiyye: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
+- 127. Salavât-ı Rufâiyye: Tasavvufi terimler yoğun ya da okunuş kaynakta bozuk olduğu için çeviri yaklaşıktır; kontrol önerilir.
+- 128. Yâ Habîballah Salavatı: Türkçe mânâ derlemede yoktu; Latin okunuştan yeniden çevrildi.
