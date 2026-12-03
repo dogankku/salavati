@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salavât-ı Şerîfe</title>
+<meta name="description" content="Arapça, Latin okunuş ve Türkçe mânâsıyla salavat-ı şerifeler; tesbih sayacı ve günlük hedef.">
+<meta name="theme-color" content="#ebe8e1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+html,body{background:#ebe8e1}
+:root{
+  --kagit:#ebe8e1; --yuzey:#f3f0ea; --cizgi:#d3cdc0;
+  --yesil:#0e5a45; --yesil-acik:#dfe4dc;
+  --gul:#0e5a45; --gul-acik:#e2ddd2;
+  --altin:#6f7872; --metin:#14211c; --soluk:#5e6862;
+  --olcek:1;
+  --ease:cubic-bezier(0.16,1,0.3,1); --yay:cubic-bezier(0.34,1.56,0.64,1); --sheet:cubic-bezier(0.65,0,0.35,1);
+  --sans:Inter,system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+:root[data-tema="gece"]{
+  --kagit:#05090a; --yuzey:#0c1413; --cizgi:#1d2925;
+  --yesil:#7cc4a6; --yesil-acik:#11201b;
+  --gul:#7cc4a6; --gul-acik:#121c19;
+  --altin:#7d8a84; --metin:#e4eae7; --soluk:#94a19b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--kagit);color:var(--metin);font-size:17px;line-height:1.6;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gul);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+.perde{display:none}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.uygulama{display:grid;grid-template-columns:330px 1fr;height:100dvh}
+
+/* ---------- Fihrist ---------- */
+.fihrist{background:var(--yuzey);border-right:1px solid var(--cizgi);display:flex;flex-direction:column;min-height:0}
+.marka{padding:22px 22px 16px;border-bottom:1px solid var(--cizgi)}
+.marka-ar{font-family:Amiri,serif;font-size:30px;line-height:1.2;color:var(--yesil);direction:rtl}
+.marka-link{display:block;text-decoration:none;color:inherit}
+.marka h1{font-size:18px;font-weight:600;letter-spacing:-0.02em;color:var(--metin);margin-top:2px}
+.ilerleme{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--soluk);display:flex;justify-content:space-between;gap:8px}
+.cubuk{height:4px;background:var(--cizgi);border-radius:2px;margin-top:6px;overflow:hidden}
+.cubuk i{display:block;height:100%;background:var(--yesil);width:0;transition:width .6s var(--ease)}
+.ara{padding:12px 16px;border-bottom:1px solid var(--cizgi)}
+.ara input{width:100%;padding:9px 14px;border:1px solid var(--cizgi);border-radius:999px;background:var(--kagit);font-size:15px}
+.ara input::placeholder{color:var(--soluk)}
+.liste{list-style:none;overflow-y:auto;flex:1;padding:6px 0 20px}
+.liste li button{width:100%;display:grid;grid-template-columns:30px 1fr 18px;gap:8px;align-items:baseline;text-align:left;padding:10px 18px 10px 14px;font-size:15px;line-height:1.35;border-left:3px solid transparent}
+.liste li button:hover{background:var(--kagit)}
+.liste li button[aria-current="true"]{background:var(--yesil-acik);border-left-color:var(--yesil)}
+.liste .no{color:var(--soluk);font-family:var(--mono);font-size:11px;text-align:right;font-variant-numeric:tabular-nums}
+.liste .okundu-isaret{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--cizgi);align-self:center}
+.liste .okundu .okundu-isaret{background:var(--yesil);border-color:var(--yesil)}
+.bos-sonuc{padding:24px 22px;color:var(--soluk);font-size:15px}
+
+/* ---------- Okuma alanı ---------- */
+.ana{display:flex;flex-direction:column;min-height:0;min-width:0}
+.ust{display:flex;align-items:center;gap:8px;padding:10px 20px;border-bottom:1px solid var(--cizgi);background:var(--kagit)}
+.ust .bosluk{flex:1}
+.ikon-dugme{height:38px;min-width:38px;padding:0 10px;border-radius:999px;transition:background .2s var(--ease);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:15px;color:var(--metin)}
+.ikon-dugme:hover{background:var(--yuzey)}
+.ikon-dugme svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7}
+.menu-dugme{display:none}
+.hedef-dugme{border:1px solid var(--cizgi);border-radius:999px;padding:0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hedef-dugme.tamam{border-color:var(--yesil);color:var(--kagit);background:var(--yesil)}
+.okuyucu{flex:1;overflow-y:auto;scroll-behavior:smooth;padding-right:150px}
+.sayfa{max-width:44rem;margin:0 auto;padding:40px 28px 160px;font-size:calc(1rem * var(--olcek))}
+.sayfa-no{color:var(--soluk);font-family:var(--mono);font-size:11px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+.sayfa h2{font-size:clamp(1.9em,4vw,2.6em);line-height:1.05;font-weight:500;letter-spacing:-0.03em;color:var(--metin);margin:10px 0 30px;text-wrap:balance}
+.bolum{margin-bottom:34px}
+.bolum h3{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.bolum h3::after{content:"";flex:1;height:1px;background:var(--cizgi)}
+.arapca{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:1.85em;line-height:2.1;color:var(--yesil);white-space:pre-line}
+.okunus{font-family:var(--serif);font-style:italic;font-size:1.32em;line-height:1.55;letter-spacing:-0.005em;color:var(--metin);white-space:pre-line}
+.mana{font-size:1em;line-height:1.75;max-width:40rem;white-space:pre-line}
+.kaynak-notu{border-left:2px solid var(--yesil);padding:4px 0 4px 16px;color:var(--soluk);font-size:.92em;margin-bottom:30px}
+.eksik{background:var(--yuzey);border-radius:28px;padding:20px 24px;box-shadow:inset 0 0 0 1px var(--cizgi);font-size:.88em;color:var(--metin);margin-bottom:30px}
+.eksik strong{font-weight:600;display:flex;align-items:center;gap:8px}
+.eksik strong::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yesil)}
+.eksik ul{margin:4px 0 0 18px}
+.gizle-arapca .b-arapca,.gizle-okunus .b-okunus,.gizle-mana .b-mana{display:none}
+
+.alt-gezinti{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--cizgi);padding-top:20px;margin-top:10px}
+.alt-gezinti button{font-size:.92em;color:var(--yesil);padding:8px 0;text-align:left;max-width:48%}
+.alt-gezinti button:last-child{text-align:right}
+.alt-gezinti button:disabled{visibility:hidden}
+.alt-gezinti small{display:block;color:var(--soluk);font-size:.85em}
+
+/* ---------- Tesbih ---------- */
+.tesbih{position:fixed;right:max(28px,env(safe-area-inset-right));bottom:max(26px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:5}
+.tesbih-yan{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.okundu-dugme{font-size:14px;font-weight:500;padding:9px 18px;border-radius:999px;border:1px solid var(--cizgi);background:var(--yuzey);transition:background .25s var(--ease),color .25s var(--ease)}
+.okundu-dugme[aria-pressed="true"]{background:var(--yesil);border-color:var(--yesil);color:var(--kagit)}
+.sifirla{font-size:13px;color:var(--soluk);padding:2px 6px}
+.halka{width:112px;height:112px;border-radius:50%;position:relative;background:var(--yuzey);box-shadow:inset 0 0 0 1px var(--cizgi),0 10px 30px -14px rgba(5,9,10,.35);transition:transform .25s var(--yay);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.halka svg{position:absolute;inset:0;width:100%;height:100%}
+.halka .boncuk{fill:var(--cizgi);transition:fill .15s}
+.halka .boncuk.dolu{fill:var(--yesil)}
+.halka .imame{fill:var(--yesil)}
+.halka-ic{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.halka-ic b{font-family:var(--mono);font-size:28px;font-weight:500;letter-spacing:-0.04em;color:var(--yesil);font-variant-numeric:tabular-nums}
+.halka-ic span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);margin-top:4px}
+.halka:active{transform:scale(.97)}
+.halka.tur{animation:tur .6s ease}
+@keyframes tur{40%{box-shadow:0 0 0 10px var(--gul-acik)}}
+
+/* ---------- Karşılama ---------- */
+.karsilama{text-align:center;padding-top:8vh}
+.karsilama .ayet{font-family:Amiri,serif;font-size:2.2em;line-height:1.9;color:var(--yesil);direction:rtl}
+.karsilama .meal{color:var(--soluk);max-width:32rem;margin:14px auto 30px;font-family:var(--serif);font-style:italic;font-size:1.25em;line-height:1.4}
+.karsilama .basla{background:var(--yesil);color:var(--kagit);padding:13px 24px;font-weight:500;border-radius:999px;font-size:.95em}
+.karsilama .rehber{margin-top:34px;color:var(--soluk);font-size:.88em;max-width:28rem;margin-inline:auto}
+
+/* ---------- Diyalog ---------- */
+dialog{border:1px solid var(--cizgi);border-radius:28px;background:var(--yuzey);color:var(--metin);padding:22px;width:min(380px,92vw);margin:auto}
+dialog::backdrop{background:rgba(16,28,24,.45)}
+dialog h2{font-size:22px;font-weight:500;letter-spacing:-0.02em;color:var(--metin);margin-bottom:14px}
+.satir{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--cizgi);font-size:15px}
+.satir:last-of-type{border-bottom:0}
+.satir input[type=number]{width:84px;padding:6px 8px;border:1px solid var(--cizgi);border-radius:8px;background:var(--kagit);text-align:right}
+.satir select{padding:6px 8px;border:1px solid var(--cizgi);border-radius:8px;background:var(--kagit)}
+.satir input[type=checkbox]{accent-color:var(--yesil);width:18px;height:18px}
+.boyut{display:flex;gap:4px}
+.boyut button{border:1px solid var(--cizgi);border-radius:8px;width:38px;height:32px}
+.diyalog-alt{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.diyalog-alt .tamam-d{background:var(--yesil);color:var(--kagit);padding:8px 18px;border-radius:999px;font-size:15px}
+.diyalog-alt .gun-sifirla{color:var(--soluk);text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.ozet{font-size:14px;color:var(--soluk);margin-bottom:10px}
+
+@media (max-width:860px){
+  .uygulama{grid-template-columns:1fr}
+  .fihrist{position:fixed;inset:0 auto 0 0;width:min(340px,88vw);z-index:20;transform:translateX(-102%);transition:transform .35s var(--sheet);box-shadow:0 0 40px rgba(0,0,0,.2)}
+  .fihrist.acik{transform:none}
+  .perde{position:fixed;inset:0;background:rgba(16,28,24,.4);z-index:15;display:none}
+  .perde.acik{display:block}
+  .menu-dugme{display:inline-flex}
+  .okuyucu{padding-right:0}
+  .ust{padding:8px 10px}
+  .sayfa{padding:26px 20px 170px}
+  .sayfa h2{font-size:1.45em}
+  .arapca{font-size:1.55em}
+  .tesbih{left:0;right:0;bottom:0;justify-content:space-between;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--yuzey);border-top:1px solid var(--cizgi)}
+  .tesbih-yan{flex-direction:row;align-items:center;gap:10px}
+  .halka{width:78px;height:78px;box-shadow:none}
+  .halka-ic b{font-size:23px}
+  .halka-ic span{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="uygulama">
+  <aside class="fihrist" id="fihrist" aria-label="Salavat listesi">
+    <div class="marka">
+      <a class="marka-link" href="index.html" title="Ana sayfaya dön">
+        <div class="marka-ar" aria-hidden="true">صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ</div>
+        <h1>Salavât-ı Şerîfe</h1>
+      </a>
+      <div class="ilerleme"><span id="ilerlemeYazi">0 / 0 okundu</span><span id="ilerlemeYuzde">%0</span></div>
+      <div class="cubuk"><i id="ilerlemeCubuk"></i></div>
+    </div>
+    <div class="ara">
+      <label class="gizli" for="arama">Salavat ara</label>
+      <input id="arama" type="search" placeholder="İsim, okunuş veya mânâda ara" autocomplete="off">
+    </div>
+    <ul class="liste" id="liste"></ul>
+  </aside>
+  <div class="perde" id="perde"></div>
+
+  <main class="ana">
+    <div class="ust">
+      <button class="ikon-dugme menu-dugme" id="menuAc" aria-label="Listeyi aç" aria-controls="fihrist" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+      <span class="bosluk"></span>
+      <button class="ikon-dugme hedef-dugme" id="hedefDugme" title="Hedef ve ayarlar">0 / 100 bugün</button>
+      <button class="ikon-dugme" id="temaDugme" aria-label="Gece modunu aç/kapat">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="ikon-dugme" id="ayarDugme" aria-label="Ayarlar">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="okuyucu" id="okuyucu"><article class="sayfa" id="sayfa"></article></div>
+
+    <div class="tesbih" id="tesbih" hidden>
+      <div class="tesbih-yan">
+        <button class="okundu-dugme" id="okunduDugme" aria-pressed="false">Okudum</button>
+        <button class="sifirla" id="tesbihSifirla">Sayacı sıfırla</button>
+      </div>
+      <button class="halka" id="halka" aria-label="Tesbih: bir salavat say">
+        <svg viewBox="0 0 112 112" aria-hidden="true" id="boncuklar"></svg>
+        <span class="halka-ic"><b id="tesbihSayi">0</b><span id="tesbihTur">/ 33</span></span>
+      </button>
+    </div>
+  </main>
+</div>
+
+<dialog id="ayarlar">
+  <h2>Hedef ve görünüm</h2>
+  <p class="ozet" id="ozet"></p>
+  <div class="satir"><label for="hedefSayi">Hedef (salavat sayısı)</label><input id="hedefSayi" type="number" min="1" max="100000"></div>
+  <div class="satir"><label for="hedefTur">Hedef dönemi</label>
+    <select id="hedefTur"><option value="daily">Günlük</option><option value="weekly">Haftalık</option></select></div>
+  <div class="satir"><span>Yazı boyutu</span><span class="boyut"><button id="kucult" aria-label="Yazıyı küçült">A−</button><button id="buyut" aria-label="Yazıyı büyüt">A+</button></span></div>
+  <div class="satir"><label for="gArapca">Arapça metni göster</label><input type="checkbox" id="gArapca"></div>
+  <div class="satir"><label for="gOkunus">Latin okunuşu göster</label><input type="checkbox" id="gOkunus"></div>
+  <div class="satir"><label for="gMana">Türkçe mânâyı göster</label><input type="checkbox" id="gMana"></div>
+  <div class="diyalog-alt">
+    <button class="gun-sifirla" id="gunSifirla">Bugünün sayısını sıfırla</button>
+    <button class="tamam-d" id="ayarKapat">Tamam</button>
+  </div>
+</dialog>
+
+<script src="salavatlar.js"></script>
+<script>
+(() => {
+"use strict";
+const VERI = window.SALAVATLAR || [];
+const $ = id => document.getElementById(id);
+const oku = (k, v) => { try { const x = localStorage.getItem(k); return x === null ? v : JSON.parse(x); } catch { return v; } };
+const yaz = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const kacis = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const duz = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/ı/g, "i").replace(/[’'`ʿʾ\-]/g, "");
+
+// ---- Durum ----
+let okunan = oku("readSalavats", []);
+let hedef = oku("goal", { type: "daily", count: 100 });
+let ayar = oku("ayar", { olcek: 1, arapca: true, okunus: true, mana: true, tema: null });
+let tesbih = oku("tesbih", {});
+let aktif = null;
+const ARAMA = VERI.map(s => duz([s.title, s.latin, s.turkish].join(" ")));
+
+// ---- Tarih ve sayaç ----
+const gunAnahtar = (d = new Date()) => "sayac_" + d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const gunSayi = d => oku(gunAnahtar(d), 0);
+function haftaSayi() {
+  const d = new Date(); const gun = (d.getDay() + 6) % 7; let t = 0;
+  for (let i = 0; i <= gun; i++) { const x = new Date(d); x.setDate(d.getDate() - i); t += gunSayi(x); }
+  return t;
+}
+function say(n = 1) { yaz(gunAnahtar(), Math.max(0, gunSayi() + n)); hedefGoster(); }
+function hedefGoster() {
+  const haftalik = hedef.type === "weekly";
+  const n = haftalik ? haftaSayi() : gunSayi();
+  const d = $("hedefDugme");
+  d.textContent = `${n.toLocaleString("tr")} / ${Number(hedef.count).toLocaleString("tr")} ${haftalik ? "bu hafta" : "bugün"}`;
+  d.classList.toggle("tamam", n >= hedef.count);
+  $("ozet").textContent = `Bugün ${gunSayi().toLocaleString("tr")}, bu hafta ${haftaSayi().toLocaleString("tr")} salavat okudunuz.`;
+}
+
+// ---- Liste ----
+function listeCiz() {
+  const q = duz($("arama").value.trim());
+  const ul = $("liste");
+  const parcalar = [];
+  VERI.forEach((s, i) => {
+    if (q && !ARAMA[i].includes(q)) return;
+    parcalar.push(`<li class="${okunan.includes(s.id) ? "okundu" : ""}"><button data-id="${s.id}" ${aktif === s.id ? 'aria-current="true"' : ""}>
+      <span class="no">${i + 1}</span><span>${kacis(s.title)}</span><span class="okundu-isaret" title="${okunan.includes(s.id) ? "Okundu" : ""}"></span></button></li>`);
+  });
+  ul.innerHTML = parcalar.join("") || `<li class="bos-sonuc">“${kacis($("arama").value)}” için sonuç yok. Farklı bir kelime deneyin.</li>`;
+}
+function ilerlemeGoster() {
+  const t = VERI.length, o = okunan.filter(id => VERI.some(s => s.id === id)).length;
+  const y = t ? Math.round(o / t * 100) : 0;
+  $("ilerlemeYazi").textContent = `${o} / ${t} okundu`;
+  $("ilerlemeYuzde").textContent = "%" + y;
+  $("ilerlemeCubuk").style.width = y + "%";
+}
+
+// ---- Sayfa ----
+function bolum(sinif, baslik, icerik, cls) {
+  return icerik ? `<section class="bolum b-${sinif}"><h3>${baslik}</h3><div class="${cls}" ${sinif === "arapca" ? 'lang="ar" dir="rtl"' : ""}>${kacis(icerik)}</div></section>` : "";
+}
+function goster(id, kaydir = true) {
+  const i = VERI.findIndex(s => s.id === id);
+  if (i < 0) return karsilama();
+  const s = VERI[i]; aktif = id;
+  const onceki = VERI[i - 1], sonraki = VERI[i + 1];
+  $("sayfa").innerHTML = `
+    <div class="sayfa-no">${i + 1} / ${VERI.length}</div>
+    <h2>${kacis(s.title)}</h2>
+    ${s.note ? `<p class="kaynak-notu">${kacis(s.note)}</p>` : ""}
+    ${bolum("arapca", "Arapça", s.arabic, "arapca")}
+    ${bolum("okunus", "Okunuşu", s.latin, "okunus")}
+    ${bolum("mana", "Mânâsı", s.turkish, "mana")}
+    ${s.issues.length ? `<div class="eksik"><strong>Bu metin kaynakta eksik veya karışık.</strong><ul>${s.issues.map(x => `<li>${kacis(x)}</li>`).join("")}</ul></div>` : ""}
+    <nav class="alt-gezinti" aria-label="Salavatlar arası geçiş">
+      <button data-git="${onceki ? onceki.id : ""}" ${onceki ? "" : "disabled"}><small>Önceki</small>${onceki ? kacis(onceki.title) : ""}</button>
+      <button data-git="${sonraki ? sonraki.id : ""}" ${sonraki ? "" : "disabled"}><small>Sonraki</small>${sonraki ? kacis(sonraki.title) : ""}</button>
+    </nav>`;
+  document.title = s.title + " · Salavât-ı Şerîfe";
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  yaz("sonAcilan", id);
+  $("tesbih").hidden = false;
+  tesbihGoster(); okunduGoster(); listeCiz(); menu(false);
+  if (kaydir) $("okuyucu").scrollTop = 0;
+  const b = document.querySelector(`#liste [data-id="${id}"]`);
+  if (b) b.scrollIntoView({ block: "nearest" });
+}
+function karsilama() {
+  aktif = null; $("tesbih").hidden = true;
+  const son = oku("sonAcilan", null), sonS = VERI.find(s => s.id === son);
+  $("sayfa").innerHTML = `<div class="karsilama">
+    <p class="ayet" lang="ar">إِنَّ اللّٰهَ وَمَلٰٓئِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يٰٓا أَيُّهَا الَّذِينَ اٰمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا</p>
+    <p class="meal">“Şüphesiz Allah ve melekleri Peygamber’e salât ederler. Ey iman edenler! Siz de ona salât edin ve tam bir teslimiyetle selâm verin.” (Ahzâb, 56)</p>
+    <button class="basla" data-git="${sonS ? sonS.id : VERI[0].id}">${sonS ? "Kaldığın yerden devam et: " + kacis(sonS.title) : "İlk salavatla başla"}</button>
+    <p class="rehber">Listeden bir salavat seçin. Okurken sağ alttaki tesbihe dokunarak sayın; her dokunuş günlük hedefinize eklenir. Tüm kayıtlar yalnızca bu cihazda tutulur.</p>
+  </div>`;
+  listeCiz();
+}
+
+// ---- Okundu ----
+function okunduGoster() {
+  const b = $("okunduDugme"), ok = okunan.includes(aktif);
+  b.setAttribute("aria-pressed", ok); b.textContent = ok ? "Okundu ✓" : "Okudum";
+}
+$("okunduDugme").onclick = () => {
+  const k = okunan.indexOf(aktif);
+  k > -1 ? okunan.splice(k, 1) : okunan.push(aktif);
+  yaz("readSalavats", okunan); okunduGoster(); listeCiz(); ilerlemeGoster();
+};
+
+// ---- Tesbih ----
+const TUR = 33;
+(function boncukCiz() {
+  let h = "";
+  for (let i = 0; i < TUR; i++) {
+    const a = (i / TUR) * Math.PI * 2 - Math.PI / 2 + Math.PI / TUR;
+    h += `<circle class="boncuk" data-i="${i}" cx="${56 + 49 * Math.cos(a)}" cy="${56 + 49 * Math.sin(a)}" r="3.1"/>`;
+  }
+  $("boncuklar").innerHTML = h + `<rect class="imame" x="54" y="2.5" width="4" height="7" rx="2"/>`;
+})();
+function tesbihGoster() {
+  const n = tesbih[aktif] || 0, dolu = n % TUR || (n ? TUR : 0);
+  $("tesbihSayi").textContent = n.toLocaleString("tr");
+  $("tesbihTur").textContent = n >= TUR ? Math.floor(n / TUR) + " tur" : "/ 33";
+  document.querySelectorAll("#boncuklar .boncuk").forEach((c, i) => c.classList.toggle("dolu", i < dolu));
+}
+$("halka").onclick = () => {
+  if (aktif == null) return;
+  tesbih[aktif] = (tesbih[aktif] || 0) + 1; yaz("tesbih", tesbih); say(1); tesbihGoster();
+  if (tesbih[aktif] % TUR === 0) {
+    const h = $("halka"); h.classList.remove("tur"); void h.offsetWidth; h.classList.add("tur");
+    navigator.vibrate && navigator.vibrate(60);
+  }
+};
+$("tesbihSifirla").onclick = () => { if (aktif != null) { delete tesbih[aktif]; yaz("tesbih", tesbih); tesbihGoster(); } };
+
+// ---- Ayarlar ----
+function ayarUygula() {
+  document.documentElement.style.setProperty("--olcek", ayar.olcek);
+  const kok = document.documentElement;
+  kok.dataset.tema = ayar.tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "gunduz");
+  const sy = $("sayfa").classList;
+  sy.toggle("gizle-arapca", !ayar.arapca); sy.toggle("gizle-okunus", !ayar.okunus); sy.toggle("gizle-mana", !ayar.mana);
+  $("gArapca").checked = ayar.arapca; $("gOkunus").checked = ayar.okunus; $("gMana").checked = ayar.mana;
+  yaz("ayar", ayar);
+}
+$("temaDugme").onclick = () => { ayar.tema = document.documentElement.dataset.tema === "gece" ? "gunduz" : "gece"; ayarUygula(); };
+const ac = () => { $("hedefSayi").value = hedef.count; $("hedefTur").value = hedef.type; hedefGoster(); $("ayarlar").showModal(); };
+$("ayarDugme").onclick = ac; $("hedefDugme").onclick = ac;
+$("ayarKapat").onclick = () => $("ayarlar").close();
+$("ayarlar").addEventListener("close", () => {
+  hedef = { type: $("hedefTur").value, count: Math.max(1, parseInt($("hedefSayi").value, 10) || 100) };
+  yaz("goal", hedef); hedefGoster();
+});
+$("hedefTur").onchange = () => { hedef.type = $("hedefTur").value; hedefGoster(); };
+$("kucult").onclick = () => { ayar.olcek = Math.max(.8, +(ayar.olcek - .1).toFixed(1)); ayarUygula(); };
+$("buyut").onclick = () => { ayar.olcek = Math.min(1.6, +(ayar.olcek + .1).toFixed(1)); ayarUygula(); };
+[["gArapca", "arapca"], ["gOkunus", "okunus"], ["gMana", "mana"]].forEach(([el, k]) => $(el).onchange = e => { ayar[k] = e.target.checked; ayarUygula(); });
+$("gunSifirla").onclick = () => { localStorage.removeItem(gunAnahtar()); hedefGoster(); };
+
+// ---- Gezinti ----
+function menu(acik) {
+  $("fihrist").classList.toggle("acik", acik); $("perde").classList.toggle("acik", acik);
+  $("menuAc").setAttribute("aria-expanded", acik);
+}
+$("menuAc").onclick = () => menu(true); $("perde").onclick = () => menu(false);
+$("liste").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) goster(+b.dataset.id); });
+$("sayfa").addEventListener("click", e => { const b = e.target.closest("[data-git]"); if (b && b.dataset.git) goster(+b.dataset.git); });
+$("arama").addEventListener("input", listeCiz);
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,select,dialog") || aktif == null) return;
+  const i = VERI.findIndex(s => s.id === aktif);
+  if (e.key === "ArrowRight" && VERI[i + 1]) goster(VERI[i + 1].id);
+  if (e.key === "ArrowLeft" && VERI[i - 1]) goster(VERI[i - 1].id);
+  if (e.key === "Escape") menu(false);
+});
+window.addEventListener("hashchange", () => { const id = +location.hash.slice(1); if (id !== aktif) id ? goster(id) : karsilama(); });
+
+// ---- Başlat ----
+ayarUygula(); ilerlemeGoster(); hedefGoster();
+const ilk = +location.hash.slice(1);
+VERI.some(s => s.id === ilk) ? goster(ilk) : karsilama();
+})();
+</script>
+</body>
+</html>
