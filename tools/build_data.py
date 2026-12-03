@@ -153,6 +153,14 @@ lines(35, r"Esselâtü vesselâmü|Allahümme salli alâ Muhammedin")
 lines(38, r"Allahümme salli alâ|Bi adade|Es Salâtü|Elhamdülillahi")
 lines(39, r"Allahümme salli"); lines(25, r"\d\) "); lines(8, r"(?!x)x")
 
+# --- Araştırma ile tamamlananlar (tools/tamamlama.py) ---
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tamamlama
+tamamlama.uygula(S)
+for s in S.values():
+    s.setdefault("tamamlama", [])
+
 # --- Genel temizlik ---
 for s in S.values():
     for f in ("latin", "turkish", "note"):
@@ -164,7 +172,7 @@ for s in S.values():
     s["title"] = re.sub(r"\s*\(\d+\)$", "", s["title"]) if s["title"].startswith("Salavat-ı Şerife") else s["title"]
 
 # Sıra: yeni salavatlar kaynaktaki yerlerine
-order = list(range(1, 28)) + [40] + list(range(28, 38)) + [41, 38, 39, 42]
+order = list(range(1, 8)) + [43, 8, 9, 44] + list(range(10, 28)) + [40] + list(range(28, 38)) + [41, 38, 39, 42]
 data = [S[i] for i in order]
 for s in data:
     if not s["turkish"] and not any("mânâ" in x.lower() for x in s["issues"]):

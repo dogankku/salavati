@@ -84,6 +84,9 @@ button{cursor:pointer;background:none;border:0}
 .eksik strong{font-weight:600;display:flex;align-items:center;gap:8px}
 .eksik strong::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yesil)}
 .eksik ul{margin:4px 0 0 18px}
+.tamamlama{color:var(--soluk);font-size:.82em;margin-bottom:30px;padding-top:14px;border-top:1px solid var(--cizgi)}
+.tamamlama strong{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+.tamamlama ul{margin-left:18px}
 .gizle-arapca .b-arapca,.gizle-okunus .b-okunus,.gizle-mana .b-mana{display:none}
 
 .alt-gezinti{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--cizgi);padding-top:20px;margin-top:10px}
@@ -292,6 +295,7 @@ function goster(id, kaydir = true) {
     ${bolum("arapca", "Arapça", s.arabic, "arapca")}
     ${bolum("okunus", "Okunuşu", s.latin, "okunus")}
     ${bolum("mana", "Mânâsı", s.turkish, "mana")}
+    ${(s.tamamlama || []).length ? `<div class="tamamlama"><strong>Sonradan tamamlandı</strong><ul>${s.tamamlama.map(x => `<li>${kacis(x)}</li>`).join("")}</ul></div>` : ""}
     ${s.issues.length ? `<div class="eksik"><strong>Bu metin kaynakta eksik veya karışık.</strong><ul>${s.issues.map(x => `<li>${kacis(x)}</li>`).join("")}</ul></div>` : ""}
     <nav class="alt-gezinti" aria-label="Salavatlar arası geçiş">
       <button data-git="${onceki ? onceki.id : ""}" ${onceki ? "" : "disabled"}><small>Önceki</small>${onceki ? kacis(onceki.title) : ""}</button>
