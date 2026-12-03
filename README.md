@@ -1,6 +1,6 @@
 # Salavât-ı Şerîfe
 
-Arapça, Latin okunuş ve Türkçe mânâsıyla 42 salavat-ı şerife. Tek sayfalık, kurulum gerektirmeyen bir web uygulaması.
+Arapça, Latin okunuş ve Türkçe mânâsıyla 44 salavat-ı şerife. Tek sayfalık, kurulum gerektirmeyen bir web uygulaması.
 
 - Tesbih sayacı (33'lük tur), günlük/haftalık hedef
 - Okundu işareti ve ilerleme
