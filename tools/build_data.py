@@ -158,6 +158,8 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tamamlama
 tamamlama.uygula(S)
+import derleme
+EKLENEN = derleme.uygula(S, os.path.join(os.path.dirname(os.path.abspath(SRC)), "derleme.txt"))
 for s in S.values():
     s.setdefault("tamamlama", [])
 
@@ -172,11 +174,11 @@ for s in S.values():
     s["title"] = re.sub(r"\s*\(\d+\)$", "", s["title"]) if s["title"].startswith("Salavat-ı Şerife") else s["title"]
 
 # Sıra: yeni salavatlar kaynaktaki yerlerine
-order = list(range(1, 8)) + [43, 8, 9, 44] + list(range(10, 28)) + [40] + list(range(28, 38)) + [41, 38, 39, 42]
+order = list(range(1, 8)) + [43, 8, 9, 44] + list(range(10, 28)) + [40] + list(range(28, 38)) + [41, 38, 39, 42] + EKLENEN
 data = [S[i] for i in order]
 for s in data:
     if not s["turkish"] and not any("mânâ" in x.lower() for x in s["issues"]):
-        s["issues"].append("Türkçe mânâ kaynakta yok.")
+        s["issues"].append("Derlemede bu salavatın Türkçe mânâsı verilmemiş." if s.get("kaynak_no") else "Türkçe mânâ kaynakta yok.")
 json.dump(data, open(OUT_JSON, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 open(OUT_JS, "w", encoding="utf-8").write(
     "// Otomatik üretildi: salavatlar.json\nwindow.SALAVATLAR = " + json.dumps(data, ensure_ascii=False) + ";\n")

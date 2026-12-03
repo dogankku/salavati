@@ -17,39 +17,32 @@ Yeniden üretmek için: `python3 tools/build_data.py kaynak/salavats_ham.json sa
 - Tekrarlı satırlardan oluşan salavatlar (Fethiyye, Teslimât, 35, 38, 39, Gâyâtü'l-Hayrât) satır satır gösterilir.
 - Küçük yazım/boşluk düzeltmeleri (“’l- ” boşlukları, “!.”, yinelenen noktalar).
 
-## Araştırmayla tamamlananlar (Aralık 2026)
+## Derleme ile düzeltme ve genişletme (Aralık 2026)
 
-Asıl derleme bulunamadığı için eksikler iki yolla tamamlandı ve her biri uygulamada “Sonradan tamamlandı” notuyla gösterilir:
+Asıl kaynak olan Kul İhvânî derlemesi (`kaynak/derleme.txt`, yaklaşık 200 kayıt) bulundu. `tools/derleme_ayristir.py` kayıtları başlık, açıklama, okunuş ve mânâ alanlarına ayırır; `tools/derleme.py` eşleştirmeyi ve eklemeyi yapar.
 
-- **Türkçe mânâ eklemeleri**, veride zaten bulunan Latin okunuştan yeni yapılmış çevirilerdir. Başka yayınların telifli çevirileri kopyalanmadı.
-- **Eklenen Arapça metin ve okunuşlar** (4 salavat), salavat mecmualarında yaygın olan klasik metinlerdir: Hz. Ali salavatı (Kadı İyâz, eş-Şifâ), “ruhlar içinde” salavatı, Salât-ı Nûri’l-Kıyâme ve Seyyid Ahmed el-Bedevî salavatının devamı.
-- Kaynakta birbirine karışmış iki çift ayrıldı: 8. sıradaki okunuş “Bütün Peygamberlere Salavat” olarak kendi mânâsını aldı, mânâsı ise yeni “İmâm-ı Alî Hazretleri Salavatı”na taşındı; 9. sıradaki mânâ “ruhlar içinde” salavatına aitti, okunuşu yeni “Evvelîn ve Âhirîn Salavatı” oldu. Toplam 42 → 44.
+- Daha önce Latin okunuştan yeniden çevrilen mânâların bulunabilenleri derlemedeki asıl mânâlarla değiştirildi: Dessûkî (2), Nablûsî (3), Bütün Peygamberlere (8), Nureddin Şevnî (12), Bedevî (17), Geylânî Kübrâ (30), 31, 38, 39, Fethiyye, Teslimât.
+- Fethiyye ve Teslimât derlemedeki tam metinleriyle (daha fazla satır ve mânâ) güncellendi.
+- **Düzeltme:** Önceki turda 14. salavata verilen “Hasan-ı Basrî” başlığı yanlıştı; derlemeye göre bu metin Muhammed Şemseddin el-Hanefî’ye aittir. Hasan-ı Basrî’nin salavatı ayrı bir metin olarak eklendi.
+- Derlemedeki 87 yeni salavat eklendi (toplam 44 → 131). Aynı salavatın tekrarlanan kayıtları birleştirildi; her yeni salavatın hangi derleme kayıtlarından geldiği `kaynak_no` alanında durur.
+- Alınmayan kayıtlar: 77 ve 78 (yalnızca hadis, salavat metni yok), 163–165 (kısa kalıp ifadeler), 187 (Risale-i Nur’dan Türkçe metin), 188 (derleyicinin kendi Türkçe duası), 158 (diğer kayıtların birleşimi).
+- Derlemede kesme işaretleri ve tırnaklar “?” olarak bozulmuştu; harf arasındakiler kesme işaretine çevrildi.
 
-**Yayından önce bir hocanın, özellikle eklenen Arapça metinlere ve yeni çevirilere bakması önerilir.**
+## Hâlâ eksik olanlar
 
-- **1. Abdüsselâm bin Meşiş Hazretleri Salavatı**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **2. İbrâhim-i Dessûkî Hazretleri Salavatı**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **3. Abdülgânî en-Nablûsî Hazretleri Salavatı**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **8. İmâm-ı Alî Hazretleri Salavatı**: Arapça metin ve okunuş, salavat mecmualarındaki yaygın metinden eklendi.
-- **9. Bütün Peygamberlere Salavat**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **9. Bütün Peygamberlere Salavat**: Kaynakta bu okunuşun yanında Hz. Ali’nin salavatının mânâsı yer alıyordu; o salavat ayrı olarak eklendi.
-- **10. Rüyada Hz. Peygamber'i Gördüren Salavat**: Arapça metin ve okunuş, salavat mecmualarındaki yaygın metinden eklendi.
-- **10. Rüyada Hz. Peygamber'i Gördüren Salavat**: Kaynakta bu mânânın yanında başka bir salavatın okunuşu yer alıyordu; o salavat ayrı olarak eklendi.
-- **11. Evvelîn ve Âhirîn Salavatı**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **13. Salât-ı Nûri'l-Kıyâmet**: Arapça metin ve okunuş, salavat mecmualarındaki yaygın metinden eklendi.
-- **14. Nureddin Şevnî Hazretleri Salavatı (2)**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **16. Hasan-ı Basrî Hazretleri Salavatı**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **18. Seyyid Ahmed el-Bedevî Hazretleri Salavatı (1)**: Arapça metin ve okunuş, salavat mecmualarındaki yaygın metinden eklendi.
-- **19. Seyyid Ahmed el-Bedevî Hazretleri Salavatı (2)**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **27. Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **27. Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı**: Okunuşta her kıta kaynakta iki kez yazılmıştır; mânâ her kıtayı bir kez verir.
-- **30. Salâvât-ı Fethiyye**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **33. Salâvâtü’l-Kübrâ — Abdülkâdir Geylânî Hazretleri**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **34. Salavat-ı Şerife**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **38. Salavat-ı Şerife**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **38. Salavat-ı Şerife**: Mânâ isimlerin topluca çevirisidir; okunuştaki birkaç kelime kaynakta bozuk yazıldığı için çevrilmemiştir.
-- **41. Salâvât-ı Teslimât**: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
-- **42. Salavat-ı Şerife**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
-- **43. Salavat-ı Şerife**: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
+Derlemede Türkçe mânâsı verilmemiş 37 salavat var; uygulamada bunlar uyarıyla gösterilir. Mânâları eklenmedi. Eklenen Arapça metinler (8 salavat) ve kendi çevirilerim kalan salavatlarda “Sonradan tamamlandı” notuyla işaretlidir.
 
-Kalan tek bilinen eksik: 28. salavatın sonundaki “Salât-ı Nâriye” fazilet notuna karşılık gelen Salât-ı Nâriye metni derlemede yok; eklenmedi.
+**Yayından önce bir hocanın eklenen Arapça metinlere ve yeniden çevrilmiş mânâlara bakması önerilir.**
+
+- Abdüsselâm bin Meşiş Hazretleri Salavatı: Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
+- İmâm-ı Alî Hazretleri Salavatı: Arapça metin sonradan eklendi; okunuş ve mânâ derlemede de yer alır.
+- Bütün Peygamberlere Salavat: Kaynakta bu okunuşun yanında Hz. Ali’nin salavatının mânâsı yer alıyordu; o salavat ayrı olarak eklendi.
+- Rüyada Hz. Peygamber'i Gördüren Salavat: Arapça metin sonradan eklendi; okunuş ve mânâ derlemeyle uyumludur.
+- Evvelîn ve Âhirîn Salavatı: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
+- Salât-ı Nûri'l-Kıyâmet: Arapça metin sonradan eklendi; okunuş derlemeyle doğrulandı.
+- Muhammed Şemseddin el-Hanefî Salavatı (2): Türkçe mânânın eksik kısmı, Latin okunuştan yeniden çevrilerek tamamlandı.
+- Seyyid Ahmed el-Bedevî Hazretleri Salavatı (1): Arapça metin sonradan eklendi; okunuş derlemeyle doğrulandı.
+- Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
+- Gâyâtü’l-Hayrât — Şeyhü’l-Hazin Hazretleri Salavatı: Okunuşta her kıta kaynakta iki kez yazılmıştır; mânâ her kıtayı bir kez verir.
+- Salavat-ı Şerife: Türkçe mânâ kaynakta yoktu; Latin okunuştan yeniden çevrildi.
+- Salavat-ı Şerife: Mânâ isimlerin topluca çevirisidir; okunuştaki birkaç kelime kaynakta bozuk yazıldığı için çevrilmemiştir.
