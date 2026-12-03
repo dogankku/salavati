@@ -160,6 +160,8 @@ import tamamlama
 tamamlama.uygula(S)
 import derleme
 EKLENEN = derleme.uygula(S, os.path.join(os.path.dirname(os.path.abspath(SRC)), "derleme.txt"))
+import ceviri_derleme
+ceviri_derleme.uygula(S)
 for s in S.values():
     s.setdefault("tamamlama", [])
 
